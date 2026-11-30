@@ -1,6 +1,6 @@
 from src.model.plataforma_model import Plataformas
 
-resultado = Plataformas().add_plataforma("Switch")
+resultado = Plataformas().add_plataforma("PS5")
 
 if resultado:
     print(f"ID: {resultado['id_plataforma']} | Plataforma: {resultado['plataforma']}")
