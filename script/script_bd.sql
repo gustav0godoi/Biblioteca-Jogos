@@ -43,4 +43,3 @@ CREATE TABLE IF NOT EXISTS tb_jogos (
 
 
 INSERT INTO tb_status (descricao) VALUES ('Não Jogado'), ('Jogado'), ('Zerado');
-INSERT INTO tb_plataformas (plataforma) VALUES ('PC'), ('PS5'), ('Switch');
