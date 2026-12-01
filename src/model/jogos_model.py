@@ -57,3 +57,18 @@ class Jogo:
         except Exception as e:
             print(f"ERRO AO LISTAR JOGOS: {e}")
             return False
+
+
+    @staticmethod
+    def excluir(id_jogo: int) -> bool:
+        conexao, cursor = Conexao().conectar()
+        if not conexao:
+            return False
+
+        try:
+            cursor.execute("DELETE FROM tb_jogos WHERE id_jogo = %s;", [id_jogo])
+            conexao.commit()
+            return True
+        except Exception as e:
+            print(f"ERRO AO EXCLUIR JOGO: {e}")
+            return False    

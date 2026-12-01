@@ -36,7 +36,8 @@ class CadastroUsuarioView(ft.View):
                                 password= True,
                                 can_reveal_password=True,
                                 border_color= "#DC143C",
-                                color="#FFFFFF")
+                                color="#FFFFFF",
+                                on_submit=self.cadastrar)
 
         botao_cadastrar = ft.Button(content="Cadastrar-se",
                                     width=150,
