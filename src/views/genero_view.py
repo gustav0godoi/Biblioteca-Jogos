@@ -54,7 +54,7 @@ class CadastroGeneroView(ft.View):
             self.coluna,
         ]
 
-        # Carrega os gêneros já salvos no banco assim que a tela abre
+        # Carrega os gêneros já salvos no bd
         self.carregar_generos()
 
     def carregar_generos(self):
