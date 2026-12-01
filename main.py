@@ -5,6 +5,7 @@ from src.views.principal_view import Principal
 from src.views.genero_view import CadastroGeneroView
 from src.views.plataformas_view import CadastroPlataformaView
 from src.views.cadastro_jogos import CadastroJogosView
+from src.views.lista_jogos_view import ListarJogosView
 
 def main(pagina: ft.Page):
     pagina.window.width = 900
@@ -21,7 +22,7 @@ def main(pagina: ft.Page):
         elif item_clicado == 3:
             pagina.navigate("/jogos")
         elif item_clicado == 4:
-            pagina.navigate("")
+            pagina.navigate("/lista")
         elif item_clicado == 5:
             pagina.navigate("/login")
 
@@ -86,6 +87,10 @@ def main(pagina: ft.Page):
             tela_jogos = CadastroJogosView(pagina)
             tela_jogos.navigation_bar = barra_navegacao
             pagina.views.append(tela_jogos)
+        elif pagina.route == "/lista":
+            tela_lista = ListarJogosView(pagina)
+            tela_lista.navigation_bar = barra_navegacao
+            pagina.views.append(tela_lista)
         
 
 
