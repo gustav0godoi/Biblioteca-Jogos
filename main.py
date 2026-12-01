@@ -1,0 +1,84 @@
+import flet as ft
+from src.views.cadastro_view import CadastroUsuarioView
+from src.views.login_view import LoginUsuarioView
+from src.views.principal_view import Principal
+
+def main(pagina: ft.Page):
+    pagina.window.width = 900
+    pagina.window.height = 800
+
+    def navegacao(e):
+        item_clicado = e.control.selected_index     
+        if item_clicado == 0:
+            pagina.navigate("/principal")
+        if item_clicado == 1:
+            pagina.navigate("/")
+        elif item_clicado == 2:
+            pagina.navigate("/")
+        elif item_clicado == 3:
+            pagina.navigate("/")
+        elif item_clicado == 4:
+            pagina.navigate("")
+        elif item_clicado == 5:
+            pagina.navigate("/login")
+
+
+    barra_navegacao = ft.NavigationBar(
+    bgcolor="#4B0082",
+    indicator_color="#4B0082",
+    destinations=[
+        ft.NavigationBarDestination(
+            icon=ft.Icon(ft.Icons.HOME_OUTLINED, color="#DC143C"),
+            label="Início"
+        ),
+        ft.NavigationBarDestination(
+            icon=ft.Icon(ft.Icons.CIRCLE, color="#DC143C"),
+            label="Adicionar Gênero"
+        ),
+        ft.NavigationBarDestination(
+            icon=ft.Icon(ft.Icons.ADD_BOX_OUTLINED, color="#DC143C"),
+            label="Adicionar Plataforma"
+        ),
+        ft.NavigationBarDestination(
+            icon=ft.Icon(ft.Icons.DONE_ALL_ROUNDED, color="#DC143C"),
+            label="Adicionar Jogos"
+        ),
+        ft.NavigationBarDestination(
+            icon=ft.Icon(ft.Icons.EXPLORE, color="#DC143C"),
+            label=""
+        ),
+        ft.NavigationBarDestination(
+            icon=ft.Icon(ft.Icons.EXIT_TO_APP, color="#DC143C"),
+            label="Sair"
+        ),
+    ],
+
+    on_change=navegacao
+)
+
+
+    def roteamento(e=None):
+        pagina.views.clear()
+
+       
+        if pagina.route == "/login":
+            tela_login_usuario = LoginUsuarioView(pagina)
+            pagina.views.append(tela_login_usuario)
+        elif pagina.route == "/cadastro":
+            tela_cadastro_usuario = CadastroUsuarioView(pagina)
+            pagina.views.append(tela_cadastro_usuario)
+        elif pagina.route == "/principal":
+            tela_principal = Principal(pagina)
+            tela_principal.navigation_bar = barra_navegacao
+            pagina.views.append(tela_principal)
+
+
+        pagina.update()
+
+    pagina.on_route_change = roteamento
+    roteamento()
+    
+    
+    pagina.navigate("/login")
+
+ft.run(main)
