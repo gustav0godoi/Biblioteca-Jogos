@@ -3,6 +3,7 @@ from src.views.cadastro_view import CadastroUsuarioView
 from src.views.login_view import LoginUsuarioView
 from src.views.principal_view import Principal
 from src.views.genero_view import CadastroGeneroView
+from src.views.plataformas_view import CadastroPlataformaView
 
 def main(pagina: ft.Page):
     pagina.window.width = 900
@@ -15,7 +16,7 @@ def main(pagina: ft.Page):
         if item_clicado == 1:
             pagina.navigate("/genero")
         elif item_clicado == 2:
-            pagina.navigate("/")
+            pagina.navigate("/plataformas")
         elif item_clicado == 3:
             pagina.navigate("/")
         elif item_clicado == 4:
@@ -76,6 +77,10 @@ def main(pagina: ft.Page):
             tela_genero = CadastroGeneroView(pagina)
             tela_genero.navigation_bar = barra_navegacao
             pagina.views.append(tela_genero)
+        elif pagina.route == "/plataformas":
+            tela_plataforma = CadastroPlataformaView(pagina)
+            tela_plataforma.navigation_bar = barra_navegacao
+            pagina.views.append(tela_plataforma)
 
 
         pagina.update()
