@@ -64,6 +64,7 @@ class LoginUsuarioView(ft.View):
     def Login(self):
             usuario = self.campo_usuario.value
             senha = self.campo_senha.value
+            
     
             resultado = Usuario().verificar(usuario,senha)
     
