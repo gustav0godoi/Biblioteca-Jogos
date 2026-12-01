@@ -2,6 +2,7 @@ import flet as ft
 from src.views.cadastro_view import CadastroUsuarioView
 from src.views.login_view import LoginUsuarioView
 from src.views.principal_view import Principal
+from src.views.genero_view import CadastroGeneroView
 
 def main(pagina: ft.Page):
     pagina.window.width = 900
@@ -12,7 +13,7 @@ def main(pagina: ft.Page):
         if item_clicado == 0:
             pagina.navigate("/principal")
         if item_clicado == 1:
-            pagina.navigate("/")
+            pagina.navigate("/genero")
         elif item_clicado == 2:
             pagina.navigate("/")
         elif item_clicado == 3:
@@ -45,7 +46,7 @@ def main(pagina: ft.Page):
         ),
         ft.NavigationBarDestination(
             icon=ft.Icon(ft.Icons.EXPLORE, color="#DC143C"),
-            label=""
+            label="Listar Jogos"
         ),
         ft.NavigationBarDestination(
             icon=ft.Icon(ft.Icons.EXIT_TO_APP, color="#DC143C"),
@@ -71,6 +72,10 @@ def main(pagina: ft.Page):
             tela_principal = Principal(pagina)
             tela_principal.navigation_bar = barra_navegacao
             pagina.views.append(tela_principal)
+        elif pagina.route == "/genero":
+            tela_genero = CadastroGeneroView(pagina)
+            tela_genero.navigation_bar = barra_navegacao
+            pagina.views.append(tela_genero)
 
 
         pagina.update()
