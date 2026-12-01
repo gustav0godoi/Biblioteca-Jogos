@@ -26,11 +26,6 @@ class Jogo:
             print(f"ERRO AO CADASTRAR JOGO: {e}")
             return False
 
-        finally:
-            if cursor:
-                cursor.close()
-            if conexao:
-                conexao.close()
 
 
     @staticmethod
