@@ -45,7 +45,7 @@ def main(pagina: ft.Page):
         ),
         ft.NavigationBarDestination(
             icon=ft.Icon(ft.Icons.EXPLORE, color="#DC143C"),
-            label=""
+            label="Listar Jogos"
         ),
         ft.NavigationBarDestination(
             icon=ft.Icon(ft.Icons.EXIT_TO_APP, color="#DC143C"),
