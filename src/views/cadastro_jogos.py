@@ -37,6 +37,7 @@ class CadastroJogosView(ft.View):
             border_color="#DC143C",
             color="#FFFFFF",
             label_style=ft.TextStyle(color="#FFFFFF", size=14),
+            on_submit=self.salvar_jogo
         )
 
         # 1. Dropdown para selecionar o gênero

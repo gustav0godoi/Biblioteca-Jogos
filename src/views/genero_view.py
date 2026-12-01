@@ -27,6 +27,7 @@ class CadastroGeneroView(ft.View):
                 color="#FFFFFF",
                 size=14,
             ),
+            on_submit=self.adicionar_genero
         )
 
         self.texto01 = ft.Text(

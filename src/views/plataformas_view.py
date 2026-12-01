@@ -26,6 +26,7 @@ class CadastroPlataformaView(ft.View):
                 color="#FFFFFF",
                 size=14,
             ),
+            on_submit=self.adicionar_plataforma
         )
 
         self.texto01 = ft.Text(
