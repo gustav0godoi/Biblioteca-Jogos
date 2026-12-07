@@ -15,7 +15,7 @@ class Jogo:
             cursor.execute(
                 """
                 INSERT INTO tb_jogos (titulo, capa, id_genero, id_plataforma, id_status, id_usuario)
-                VALUES (%s, %s, %s, %s, %s);
+                VALUES (%s, %s, %s, %s, %s, %s);
                 """,
                 [titulo, capa, id_genero, id_plataforma, id_status, id_usuario]
             )
