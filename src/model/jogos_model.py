@@ -5,7 +5,7 @@ from src.database.conexao import Conexao
 class Jogo:
 
     @staticmethod
-    def cadastrar(titulo: str, id_genero: int, id_plataforma: int, id_status: int, id_usuario: int) -> bool:
+    def cadastrar(titulo: str, capa: str | None, id_genero: int, id_plataforma: int, id_status: int, id_usuario: int) -> bool:
         conexao, cursor = Conexao().conectar()
         if not conexao:
             print("Erro ao tentar conectar!")
@@ -14,10 +14,10 @@ class Jogo:
         try:
             cursor.execute(
                 """
-                INSERT INTO tb_jogos (titulo, id_genero, id_plataforma, id_status, id_usuario)
+                INSERT INTO tb_jogos (titulo, capa, id_genero, id_plataforma, id_status, id_usuario)
                 VALUES (%s, %s, %s, %s, %s);
                 """,
-                [titulo, id_genero, id_plataforma, id_status, id_usuario]
+                [titulo, capa, id_genero, id_plataforma, id_status, id_usuario]
             )
             conexao.commit()
             return True
@@ -40,6 +40,7 @@ class Jogo:
                 """
                 SELECT 
                     tb_jogos.id_jogo,
+                    tb_jogos.capa,
                     tb_jogos.titulo,
                     tb_generos.genero,
                     tb_plataformas.plataforma,
