@@ -105,6 +105,7 @@ class CadastroJogosView(ft.View):
 
     def salvar_jogo(self, e):
         titulo = self.campo_titulo.value.strip()
+        capa = (self.campo_img.value.strip() or None)
         id_gen = self.dd_genero.value
         id_plat = self.dd_plataforma.value
         id_stat = self.dd_status.value
@@ -121,6 +122,7 @@ class CadastroJogosView(ft.View):
 
         sucesso = Jogo.cadastrar(
             titulo=titulo,
+            capa=capa,
             id_genero=int(id_gen),
             id_plataforma=int(id_plat),
             id_status=int(id_stat),
@@ -136,6 +138,7 @@ class CadastroJogosView(ft.View):
             )
             # Limpa os campos após cadastrar
             self.campo_titulo.value = ""
+            self.campo_img.value = ""
             self.dd_genero.value = None
             self.dd_plataforma.value = None
             self.dd_status.value = None
