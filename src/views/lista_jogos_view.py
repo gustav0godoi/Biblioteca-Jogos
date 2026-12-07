@@ -11,11 +11,10 @@ class ListarJogosView(ft.View):
         self.pagina = pagina
         self.route = "/listar_jogos"
 
-        usuario_logado = self.pagina.session.store.get("usuario_logado")
-        if isinstance(usuario_logado, dict):
-            self.id_usuario = usuario_logado["id_usuario"]
-        elif usuario_logado:
-            self.id_usuario = usuario_logado
+        # Recupera o usuário salvo na sessão durante o login
+        dados_usuario = self.pagina.session.store.get("usuario_logado")
+        self.id_usuario = dados_usuario.get("id_usuario")
+        self.nome_usuario = dados_usuario.get("login")
 
         self.bgcolor = "#9370DB"
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER

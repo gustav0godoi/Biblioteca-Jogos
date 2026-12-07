@@ -12,11 +12,9 @@ class CadastroJogosView(ft.View):
         self.pagina = pagina
 
         # Recupera o usuário salvo na sessão durante o login
-        usuario_logado = self.pagina.session.store.get("usuario_logado")
-        if isinstance(usuario_logado, dict):
-            self.id_usuario = usuario_logado["id_usuario"]
-        elif usuario_logado:
-            self.id_usuario = usuario_logado
+        dados_usuario = self.pagina.session.store.get("usuario_logado")
+        self.id_usuario = dados_usuario.get("id_usuario")
+        self.nome_usuario = dados_usuario.get("login")
 
         self.route = "/jogos"
 
@@ -40,7 +38,7 @@ class CadastroJogosView(ft.View):
             on_submit=self.salvar_jogo
         )
 
-        # 1. Dropdown para selecionar o gênero
+        #Dropdown para selecionar o gênero
         self.dd_genero = ft.Dropdown(
             label="Selecione o Gênero",
             width=350,
@@ -53,7 +51,7 @@ class CadastroJogosView(ft.View):
             ],
         )
 
-        # 2. Dropdown de Plataformas
+        #Dropdown de Plataformas
         self.dd_plataforma = ft.Dropdown(
             label="Selecione a Plataforma",
             width=350,
@@ -66,7 +64,7 @@ class CadastroJogosView(ft.View):
             ],
         )
 
-        # 3. Dropdown de Status
+        #Dropdown de Status
         self.dd_status = ft.Dropdown(
             label="Selecione o Status",
             width=350,
@@ -102,7 +100,7 @@ class CadastroJogosView(ft.View):
         id_plat = self.dd_plataforma.value
         id_stat = self.dd_status.value
 
-        # Validação para garantir que tudo foi preenchido/selecionado
+        # Validação para garantir que tudo foi selecionado
         if not titulo or not id_gen or not id_plat or not id_stat:
             self.pagina.show_dialog(
                 ft.SnackBar(

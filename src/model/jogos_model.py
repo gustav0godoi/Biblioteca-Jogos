@@ -72,3 +72,53 @@ class Jogo:
         except Exception as e:
             print(f"ERRO AO EXCLUIR JOGO: {e}")
             return False    
+
+    @staticmethod
+    def obter_estatisticas(id_usuario: int) -> dict:
+        conexao, cursor = Conexao().conectar()
+        if not conexao:
+            print("Erro ao tentar conectar!")
+            return {"total": 0, "zerados": 0, "plataformas": []}
+
+        try:
+            #Total de jogos e contagem de zerados usando COUNT
+            cursor.execute(
+                """
+                SELECT 
+                    COUNT(*) AS total,
+                    COUNT(CASE WHEN tb_status.descricao = 'Zerado' THEN 1 END) AS zerados
+                FROM tb_jogos
+                INNER JOIN tb_status ON tb_jogos.id_status = tb_status.id_status
+                WHERE tb_jogos.id_usuario = %s;
+                """,
+                [id_usuario]
+            )
+            resumo = cursor.fetchone()
+
+            #Contagem por plataforma usando COUNT e GROUP BY
+            cursor.execute(
+                """
+                SELECT 
+                    tb_plataformas.plataforma,
+                    COUNT(tb_jogos.id_jogo) AS quantidade
+                FROM tb_jogos
+                INNER JOIN tb_plataformas ON tb_jogos.id_plataforma = tb_plataformas.id_plataforma
+                WHERE tb_jogos.id_usuario = %s
+                GROUP BY tb_plataformas.plataforma
+                ORDER BY quantidade DESC;
+                """,
+                [id_usuario]
+            )
+            plataformas = cursor.fetchall()
+
+            return {
+                "total": resumo["total"],
+                "zerados": resumo["zerados"],
+                "plataformas": plataformas
+            }
+
+        except Exception as e:
+            print(f"ERRO AO OBTER ESTATÍSTICAS: {e}")
+            return {"total": 0, "zerados": 0, "plataformas": []}
+        finally:
+            conexao.close()
