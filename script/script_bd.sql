@@ -30,6 +30,7 @@ CREATE TABLE IF NOT EXISTS tb_usuarios (
 CREATE TABLE IF NOT EXISTS tb_jogos (
     id_jogo INT NOT NULL AUTO_INCREMENT,
     titulo VARCHAR(75) NOT NULL,
+    capa VARCHAR(255) NULL,
     id_genero INT NOT NULL,
     id_plataforma INT NOT NULL,
     id_status INT NOT NULL,
