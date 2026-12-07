@@ -77,6 +77,7 @@ class ListarJogosView(ft.View):
             heading_row_color="#4B0082",
             columns=[
                 ft.DataColumn(ft.Text("ID", color="#FFFFFF", weight=ft.FontWeight.BOLD)),
+                ft.DataColumn(ft.Text("Capa", color="#FFFFFF", weight=ft.FontWeight.BOLD)),
                 ft.DataColumn(ft.Text("Título", color="#FFFFFF", weight=ft.FontWeight.BOLD)),
                 ft.DataColumn(ft.Text("Gênero", color="#FFFFFF", weight=ft.FontWeight.BOLD)),
                 ft.DataColumn(ft.Text("Plataforma", color="#FFFFFF", weight=ft.FontWeight.BOLD)),
@@ -110,6 +111,13 @@ class ListarJogosView(ft.View):
                 ft.DataRow(
                     cells=[
                         ft.DataCell(ft.Text(str(jogo["id_jogo"]), color="#FFFFFF")),
+                        ft.DataCell(
+                            ft.Image(src=jogo["capa"]
+                                if jogo.get("capa")
+                                else "https://via.placeholder.com/45x65?text=Sem+Capa",
+                                width=45,
+                                height=65,
+                                fit=ft.ImageFit.COVER,border_radius=6,)),
                         ft.DataCell(ft.Text(jogo["titulo"], color="#FFFFFF")),
                         ft.DataCell(ft.Text(jogo["genero"], color="#FFFFFF")),
                         ft.DataCell(ft.Text(jogo["plataforma"], color="#FFFFFF")),
