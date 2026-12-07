@@ -115,8 +115,7 @@ class ListarJogosView(ft.View):
                                 if jogo.get("capa")
                                 else "https://via.placeholder.com/45x65?text=Sem+Capa",
                                 width=45,
-                                height=65,
-                                fit=ft.ImageFit.COVER,border_radius=6,)),
+                                height=65,)),
                         ft.DataCell(ft.Text(jogo["titulo"], color="#FFFFFF")),
                         ft.DataCell(ft.Text(jogo["genero"], color="#FFFFFF")),
                         ft.DataCell(ft.Text(jogo["plataforma"], color="#FFFFFF")),
