@@ -38,6 +38,14 @@ class CadastroJogosView(ft.View):
             on_submit=self.salvar_jogo
         )
 
+        self.campo_img = ft.TextField(
+            label="Capa do jogo",
+            width=350,
+            border_color="#DC143C",
+            color="#FFFFFF",
+            label_style=ft.TextStyle(color="#FFFFFF", size=14),
+        )
+
         #Dropdown para selecionar o gênero
         self.dd_genero = ft.Dropdown(
             label="Selecione o Gênero",
@@ -88,6 +96,7 @@ class CadastroJogosView(ft.View):
         self.controls = [
             self.titulo,
             self.campo_titulo,
+            self.campo_img,
             self.dd_genero,
             self.dd_plataforma,
             self.dd_status,
