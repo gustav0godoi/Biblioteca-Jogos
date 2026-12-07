@@ -6,6 +6,8 @@ from src.views.genero_view import CadastroGeneroView
 from src.views.plataformas_view import CadastroPlataformaView
 from src.views.cadastro_jogos import CadastroJogosView
 from src.views.lista_jogos_view import ListarJogosView
+from src.views.estatisicas_view import EstatisticaView
+
 
 def main(pagina: ft.Page):
     pagina.window.width = 900
@@ -24,7 +26,10 @@ def main(pagina: ft.Page):
         elif item_clicado == 4:
             pagina.navigate("/lista")
         elif item_clicado == 5:
+            pagina.navigate("/stats_jogos")
+        elif item_clicado == 6:
             pagina.navigate("/login")
+
 
 
     barra_navegacao = ft.NavigationBar(
@@ -50,6 +55,10 @@ def main(pagina: ft.Page):
         ft.NavigationBarDestination(
             icon=ft.Icon(ft.Icons.EXPLORE, color="#DC143C"),
             label="Listar Jogos"
+        ),
+        ft.NavigationBarDestination(
+            icon=ft.Icon(ft.Icons.QUERY_STATS_ROUNDED, color="#DC143C"),
+            label="Estatísticas"
         ),
         ft.NavigationBarDestination(
             icon=ft.Icon(ft.Icons.EXIT_TO_APP, color="#DC143C"),
@@ -91,6 +100,10 @@ def main(pagina: ft.Page):
             tela_lista = ListarJogosView(pagina)
             tela_lista.navigation_bar = barra_navegacao
             pagina.views.append(tela_lista)
+        elif pagina.route == "/stats_jogos":
+            tela_stats = EstatisticaView(pagina)
+            tela_stats.navigation_bar = barra_navegacao
+            pagina.views.append(tela_stats)
         
 
 
