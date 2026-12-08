@@ -101,12 +101,13 @@ class ListarJogosView(ft.View):
         self.tabela.rows.clear()
         jogos = Jogo.listar(self.id_usuario) or []
 
-        for jogo in jogos:
-            if self.dd_genero.value != "todos" and jogo["genero"] != self.dd_genero.value:
-                continue
-            if self.dd_plataforma.value != "todas" and jogo["plataforma"] != self.dd_plataforma.value:
-                continue
+        jogos_filtrados = [
+            jogo for jogo in jogos
+            if (self.dd_genero.value == "todos" or jogo["genero"] == self.dd_genero.value)
+            and (self.dd_plataforma.value == "todas" or jogo["plataforma"] == self.dd_plataforma.value)
+        ]
 
+        for jogo in jogos_filtrados:
             self.tabela.rows.append(
                 ft.DataRow(
                     cells=[
