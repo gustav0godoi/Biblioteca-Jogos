@@ -126,7 +126,8 @@ class ListarJogosView(ft.View):
                                 icon=ft.Icons.DELETE,
                                 icon_color="#DC143C",
                                 tooltip="Excluir jogo",
-                                on_click=lambda e, id_j=jogo["id_jogo"]: self.deletar_jogo(id_j),
+                                data=jogo["id_jogo"],
+                                on_click=self.deletar_jogo,
                             )
                         ),
                     ]
@@ -137,7 +138,8 @@ class ListarJogosView(ft.View):
         self.carregar_dados()
         self.pagina.update()
 
-    def deletar_jogo(self, id_jogo: int):
+    def deletar_jogo(self, e):
+        id_jogo = e.control.data
         if Jogo.excluir(id_jogo):
             self.pagina.show_dialog(
                 ft.SnackBar(ft.Text("Jogo excluído com sucesso!"), bgcolor="#1f992a")
